@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GadgetPick – Top Tech Gadgets</title>
+<meta name="description" content="Hand-picked tech gadgets worth your money.">
+<link rel="canonical" href="https://buyzoo99pick.netlify.app/">
+<link rel="icon" type="image/jpeg" href="buyzoo-logo.jpg">
+<link rel="apple-touch-icon" href="buyzoo-logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GadgetPick">
+<meta property="og:title" content="GadgetPick – Top Tech Gadgets">
+<meta property="og:description" content="Hand-picked tech gadgets worth your money. Check prices and reviews on Amazon.">
+<meta property="og:url" content="https://buyzoo99pick.netlify.app/">
+<meta property="og:image" content="https://i.imgur.com/WpIRAjw.jpeg">
+<meta property="og:image:alt" content="GadgetPick – Digital Notebook">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GadgetPick – Top Tech Gadgets">
+<meta name="twitter:description" content="Hand-picked tech gadgets worth your money.">
+<meta name="twitter:image" content="https://i.imgur.com/WpIRAjw.jpeg">
+<style>
+:root{--ink:#1d1d1f;--mute:#5f5f66;--line:#e6e6e6;--pro:#1a8f4c;--con:#c0392b;--shadow:0 10px 40px rgba(0,0,0,.25)}
+*{box-sizing:border-box}
+html{min-height:100%;background:#000}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:linear-gradient(180deg,#ffffff 0%,#d9d9d9 22%,#9a9a9a 45%,#555555 70%,#1a1a1a 90%,#000000 100%) fixed;
+padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.stage{max-width:1040px;margin:0 auto;padding:clamp(10px,3vw,28px)}
+.panel{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:clamp(16px,3vw,28px)}
+.brand{font-size:clamp(22px,4vw,28px);font-weight:800;letter-spacing:-.5px;margin:0}
+.brand span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.sub{color:var(--mute);margin:4px 0 16px;font-size:14px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid #cfcfcf;background:#fff;color:var(--ink);padding:9px 16px;border-radius:999px;font:600 14px system-ui;cursor:pointer}
+.chip.on{background:#000;color:#fff;border-color:#000}
+.sep{flex:none;width:1px;background:var(--line);margin:4px 2px}
+.h2{font-size:18px;margin:24px 0 12px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
+
+@media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;flex-direction:column}
+.pic{aspect-ratio:4/3;border-radius:12px;background:linear-gradient(180deg,#f5f5f5,#cfcfcf);display:flex;align-items:center;justify-content:center;font-size:60px;cursor:pointer;overflow:hidden;position:relative}
+.pic img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:8px;left:8px;background:#000;color:#fff;font:700 11px/1 system-ui;padding:6px 9px;border-radius:999px}
+.badge.b2{background:#fff;color:#000;border:1px solid #000}
+.card h3{margin:12px 0 2px;font-size:17px;cursor:pointer}
+.tag{margin:0 0 8px;color:var(--mute);font-size:14px}
+ul{margin:0 0 12px;padding-left:18px;font-size:14px}
+.row{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.btn{display:block;text-align:center;text-decoration:none;border:0;border-radius:12px;padding:13px 16px;font:700 15px system-ui;cursor:pointer;background:#000;color:#fff}
+.btn:active{transform:scale(.98)}
+.link{background:none;border:0;color:var(--ink);text-decoration:underline;font:600 14px system-ui;cursor:pointer;padding:4px}
+.empty{color:var(--mute);padding:30px 0;text-align:center}
+.footer{margin:32px 0 0;padding:18px 0 0;border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-align:center}
+.footer b{color:var(--ink)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:9999}
+.ov.show{display:flex}
+.modal{background:#fff;color:var(--ink);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+@media(min-width:700px){.ov{align-items:center}.modal{border-radius:20px}}
+.x{float:right;border:0;background:#eee;color:#000;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer}
+.vid{aspect-ratio:16/9;width:100%;border:0;border-radius:12px;background:#000;margin:10px 0}
+.pc{display:grid;gap:10px;grid-template-columns:1fr;margin:12px 0}
+@media(min-width:500px){.pc{grid-template-columns:1fr 1fr}}
+.pc div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.pc h4{margin:0 0 4px;font-size:14px}.pro h4{color:var(--pro)}.con h4{color:var(--con)}
+.pc ul{margin:0}
+@media(max-width:599px){
+.card{padding:7px;border-radius:12px}
+.pic{border-radius:9px;font-size:30px}
+.badge{font-size:8px;padding:3px 5px;top:4px;left:4px}
+.card h3{font-size:12px;margin:6px 0 2px;line-height:1.25}
+.tag{font-size:10px;margin:0 0 4px}
+.card ul{display:none}
+.btn{font-size:11px;padding:8px 4px;border-radius:9px}
+.link{font-size:10px;padding:2px}
+.filters{gap:6px}
+.chip{font-size:12px;padding:7px 11px}
+.h2{font-size:15px}
+.panel{padding:12px}
+}
+.head{display:flex;align-items:center;gap:12px}
+.logo{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+@media(max-width:599px){.logo{width:44px;height:44px}}
+</style>
+<script>
+/* Google Analytics 4: paste your Measurement ID (G-XXXXXXXXXX) below. Leave as is to turn tracking off. */
+const GA_ID = "G-GRFFC20L91";
+if (!GA_ID.startsWith("G-XXX")) {
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag("js", new Date());
+  gtag("config", GA_ID);
+}
+</script>
+</head>
+<body>
+<div class="stage">
+<div class="panel">
+  <div class="head"><img class="logo" src="buyzoo-logo.jpg" alt="BuyZoo logo"><h1 class="brand">Gadget<span>Pick</span></h1></div>
+  <p class="sub">Hand-picked tech gadgets worth your money.</p>
+  <div class="filters" id="filters"></div>
+  <main id="main"><p class="empty">Loading gadgets...</p></main>
+  <footer class="footer">
+    <p><b>As an Amazon Associate I earn from qualifying purchases.</b></p>
+    <p>Prices and availability are shown on Amazon and may change. Our links are affiliate links, which means we may earn a small commission at no extra cost to you.</p>
+  </footer>
+</div>
+</div>
+<div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+
+<script>
+/* =====================================================================
+   SETUP (one time): paste your published Google Sheet CSV link below.
+   Google Sheet → File → Share → Publish to web → choose "Comma-separated
+   values (.csv)" → Publish → copy the link and paste it here.
+   ===================================================================== */
+const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ0pvaQc6B10ReKWAQZHIUArJW23t_Xt7yuWS3AENk9LNNuR20DbbE8L-wVsxONIcC7qctUshlhrZKj/pub?gid=0&single=true&output=csv";
+
+/* Shown only if the sheet is not set up yet (delete when ready). */
+const SAMPLE = [
+  { name: "Sample Gadget", tagline: "Replace me in the Google Sheet.", show: "yes", trending: "yes", bestseller: "no",
+    category: "Audio", emoji: "🎧", image: "", bullets: "Feature one|Feature two",
+    description: "This is a sample product.", pros: "Good|Easy", cons: "Sample only",
+    video: "", ctalabel: "Check Price on Amazon", cta: "https://www.amazon.com/" }
+];
+
+let products = [];
+let filter = "All";
+
+/* ---------- CSV parser (handles quotes, commas, new lines) ---------- */
+function parseCSV(text) {
+  const rows = []; let row = [], field = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i], n = text[i + 1];
+    if (q) {
+      if (c === '"' && n === '"') { field += '"'; i++; }
+      else if (c === '"') q = false;
+      else field += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(field); field = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && n === "\n") i++;
+      row.push(field); rows.push(row); row = []; field = "";
+    } else field += c;
+  }
+  if (field || row.length) { row.push(field); rows.push(row); }
+  return rows;
+}
+
+function toProducts(rows) {
+  if (!rows.length) return [];
+  const head = rows[0].map(h => h.trim().toLowerCase());
+  return rows.slice(1).map(r => {
+    const o = {}; head.forEach((h, i) => o[h] = (r[i] || "").trim());
+    return o;
+  }).filter(o => o.name && (o.show || "yes").toLowerCase() !== "no")
+    .map((o, i) => ({
+      id: i + 1,
+      name: o.name,
+      tagline: o.tagline || "",
+      category: o.category || "Other",
+      emoji: o.emoji || "📦",
+      image: o.image || "",
+      isTrending: /^(yes|true|1)$/i.test(o.trending || ""),
+      isBestSeller: /^(yes|true|1)$/i.test(o.bestseller || ""),
+      bullets: (o.bullets || "").split("|").filter(Boolean),
+      description: o.description || "",
+      pros: (o.pros || "").split("|").filter(Boolean),
+      cons: (o.cons || "").split("|").filter(Boolean),
+      video: o.video || "",
+      heading: o.heading || "",
+      price: o.price || "",
+      rating: o.rating || "",
+      sales: o.sales || "",
+      ctaLabel: o.ctalabel || "Check Price on Amazon",
+      cta: o.cta || "#"
+    }));
+}
+
+/* ---------- Helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const safeUrl = u => /^https?:\/\//i.test(u) ? u : "#";
+
+function embed(url) {
+  if (!url) return "";
+  const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
+  if (yt) return '<iframe class="vid" loading="lazy" src="https://www.youtube-nocookie.com/embed/' + yt[1] + '" allowfullscreen></iframe>';
+  if (/\.mp4(\?|$)/i.test(url)) return '<video class="vid" controls playsinline preload="none" src="' + esc(safeUrl(url)) + '"></video>';
+  return "";
+}
+
+/* ---------- Render ---------- */
+function card(p) {
+  const badge = p.isTrending ? '<span class="badge">🔥 Trending</span>' : (p.isBestSeller ? '<span class="badge b2">★ Best Seller</span>' : "");
+  const pic = p.image ? '<img loading="lazy" src="' + esc(p.image) + '" alt="' + esc(p.name) + '">' : esc(p.emoji);
+  return '<article class="card"><div class="pic" data-id="' + p.id + '">' + pic + badge + '</div>' +
+    '<h3 data-id="' + p.id + '">' + esc(p.name) + '</h3>' +
+    '<p class="tag" style="margin:0 0 4px;color:var(--ink);font-size:14px">' +
+      (p.rating ? '⭐ ' + esc(p.rating) : '') + (p.sales ? (p.rating ? ' · ' : '') + esc(p.sales) + ' sold' : '') +
+    '</p>' +
+    (p.price ? '<p style="margin:0 0 6px;font-weight:700;font-size:16px">' + esc(p.price) + '</p>' : '') +
+    '<p class="tag">' + esc(p.tagline) + '</p>' +
+    '<ul>' + p.bullets.slice(0, 3).map(b => '<li>' + esc(b) + '</li>').join("") + '</ul>' +
+    '<div class="row"><a class="btn" href="' + esc(safeUrl(p.cta)) + '" target="_blank" rel="noopener sponsored">' + esc(p.ctaLabel) + '</a>' +
+    '<button class="link" data-id="' + p.id + '">Details &amp; Video</button></div></article>';
+}
+
+function renderFilters() {
+  const cats = [...new Set(products.map(p => p.category))];
+  const main = ["All", "Trending", "Best Sellers"];
+  $("#filters").innerHTML =
+    main.map(f => '<button class="chip' + (f === filter ? " on" : "") + '" data-f="' + f + '">' + f + '</button>').join("") +
+    (cats.length ? '<span class="sep"></span>' : "") +
+    cats.map(f => '<button class="chip' + (f === filter ? " on" : "") + '" data-f="' + esc(f) + '">' + esc(f) + '</button>').join("");
+}
+
+function render() {
+  renderFilters();
+  let html = "";
+  if (!products.length) {
+    html = '<p class="empty">No gadgets yet.</p>';
+  } else if (filter === "All") {
+    const groups = {}, order = [];
+    [...products.filter(p => p.isTrending), ...products.filter(p => !p.isTrending)].forEach(p => {
+      const h = p.heading || (p.isTrending ? "🔥 Trending Now" : "More Great Gadgets");
+      if (!groups[h]) { groups[h] = []; order.push(h); }
+      groups[h].push(p);
+    });
+    order.forEach(h => { html += '<h2 class="h2">' + esc(h) + '</h2><div class="grid">' + groups[h].map(card).join("") + '</div>'; });
+    
+    
+  } else {
+    const list = products.filter(p => filter === "Trending" ? p.isTrending : filter === "Best Sellers" ? p.isBestSeller : p.category === filter);
+    html = list.length ? '<h2 class="h2">' + esc(filter) + '</h2><div class="grid">' + list.map(card).join("") + '</div>' : '<p class="empty">No gadgets here yet.</p>';
+  }
+  $("#main").innerHTML = html;
+}
+
+function openModal(id) {
+  const p = products.find(x => String(x.id) === String(id)); if (!p) return;
+  $("#modal").innerHTML = '<button class="x" aria-label="Close" data-close>×</button>' +
+    '<h2 class="h2" style="margin-top:0">' + esc(p.name) + '</h2><p class="tag">' + esc(p.tagline) + '</p>' +
+    embed(p.video) + '<p>' + esc(p.description) + '</p>' +
+    '' +
+    '' +
+    '<a class="btn" href="' + esc(safeUrl(p.cta)) + '" target="_blank" rel="noopener sponsored">' + esc(p.ctaLabel) + '</a>' +
+    '<p class="tag" style="text-align:center;margin:10px 0 0;font-size:12px">As an Amazon Associate I earn from qualifying purchases.</p>';
+  $("#ov").classList.add("show");
+}
+function closeModal() { $("#ov").classList.remove("show"); $("#modal").innerHTML = ""; }
+
+document.addEventListener("click", e => {
+  const f = e.target.closest("[data-f]"); if (f) { filter = f.dataset.f; render(); return; }
+  const d = e.target.closest("[data-id]"); if (d) { openModal(d.dataset.id); return; }
+  if (e.target.id === "ov" || e.target.closest("[data-close]")) closeModal();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+/* ---------- Simple click tracking (sent to Google Analytics if set up) ---------- */
+function track(eventName, params) {
+  if (typeof gtag === "function") gtag("event", eventName, params || {});
+}
+function productNameOf(el) {
+  const box = el.closest(".card, .modal");
+  const h = box && box.querySelector("h3, h2");
+  return h ? h.textContent.trim() : "";
+}
+document.addEventListener("click", e => {
+  const f = e.target.closest("[data-f]");
+  if (f) { track("filter_tap", { filter: f.dataset.f }); return; }
+  const a = e.target.closest("a.btn");
+  if (a) { track("amazon_button_tap", { product: productNameOf(a) }); return; }
+  const d = e.target.closest("[data-id]");
+  if (d) { track("details_open", { product: productNameOf(d) }); }
+});
+
+/* ---------- Load products from the Google Sheet ---------- */
+async function load() {
+  const configured = SHEET_CSV_URL && !SHEET_CSV_URL.startsWith("PASTE_");
+  try {
+    if (!configured) throw new Error("not configured");
+    const res = await fetch(SHEET_CSV_URL + (SHEET_CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("bad response");
+    products = toProducts(parseCSV(await res.text()));
+  } catch (err) {
+    products = configured ? [] : toProducts([Object.keys(SAMPLE[0]), ...SAMPLE.map(s => Object.values(s))]);
+  }
+  render();
+}
+load();
+setInterval(load, 5 * 60 * 1000); /* refresh every 5 minutes */
+</script>
+</body>
+</html>
